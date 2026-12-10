@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connected Open Road Data · Android prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes cordTap{0%{transform:scale(0.4);opacity:0}35%{transform:scale(1);opacity:1}100%{transform:scale(1.25);opacity:0.55}}
+</style>
+</helmet>
+<div onPointerDown="{{ stopAuto }}" style="width: 412px; height: 892px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #F3F5F7; color: #1B1F27; font-family: 'Inter', 'Roboto', system-ui, sans-serif; font-size: 14px; line-height: 1.4; -webkit-font-smoothing: antialiased">
+
+<!-- ============ MAP ============ -->
+<sc-if value="{{ isMap }}" hint-placeholder-val="{{ true }}">
+<header style="flex: none; height: 64px; box-sizing: border-box; padding: 0 8px 0 16px; background: #2B3447; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+  <h1 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em">Connected Open Road Data</h1>
+  <button type="button" onClick="{{ openKey }}" aria-label="Open key" style="flex: none; width: 48px; height: 48px; border: 0; border-radius: 24px; background: none; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17v.2"></path></svg>
+  </button>
+</header>
+
+<div style="flex: 1; min-height: 0; position: relative; overflow: hidden; background: #E9EEE8">
+  <svg aria-hidden="true" viewBox="0 0 412 756" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block">
+    <rect x="0" y="0" width="412" height="756" style="fill: #E9EEE8"></rect>
+    <path d="M0 360C46 410 78 500 62 610 54 660 30 700 0 720Z" style="fill: #C7D8E2"></path>
+    <path d="M300 0C330 60 390 80 412 70V0Z" style="fill: #DDE6D8"></path>
+    <path d="M240 440C300 430 360 470 412 460V540C350 540 290 520 240 500Z" style="fill: #DDE6D8"></path>
+    <g style="fill: none; stroke: #FFFFFF; stroke-width: 5; stroke-linecap: round">
+      <path d="M60 0C90 90 130 180 205 300"></path>
+      <path d="M412 140C340 170 300 200 262 214"></path>
+      <path d="M175 440C230 470 300 520 360 560"></path>
+      <path d="M90 650C140 620 150 520 175 440"></path>
+      <path d="M0 250C70 270 140 300 205 330"></path>
+      <path d="M300 756C320 690 340 620 360 560"></path>
+    </g>
+    <g style="fill: none; stroke: #F2C879; stroke-width: 7; stroke-linecap: round">
+      <path d="M207 330C270 356 336 392 412 414"></path>
+      <path d="M212 300C282 272 350 252 412 236"></path>
+    </g>
+    <g style="fill: none; stroke: #6C97C4; stroke-width: 9; stroke-linecap: round">
+      <path d="M262 0C250 120 216 230 206 340S170 600 140 756"></path>
+      <path d="M0 612C110 590 250 602 412 570"></path>
+      <path d="M246 150C180 140 100 166 0 136"></path>
+    </g>
+    <g style="font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; fill: #55606E">
+      <text x="258" y="206">Cheltenham</text>
+      <text x="126" y="316">Gloucester</text>
+      <text x="268" y="96">Tewkesbury</text>
+      <text x="112" y="452">Stroud</text>
+      <text x="338" y="548">Swindon</text>
+      <text x="38" y="668">Bristol</text>
+    </g>
+    <g style="font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 700; fill: #FFFFFF">
+      <rect x="226" y="222" width="26" height="16" rx="3" style="fill: #1D4F91"></rect><text x="231" y="234">M5</text>
+      <rect x="318" y="570" width="26" height="16" rx="3" style="fill: #1D4F91"></rect><text x="323" y="582">M4</text>
+      <rect x="40" y="138" width="32" height="16" rx="3" style="fill: #1D4F91"></rect><text x="44" y="150">M50</text>
+      <rect x="344" y="388" width="36" height="16" rx="3" style="fill: #2F6B1A"></rect><text x="348" y="400">A417</text>
+      <rect x="372" y="232" width="30" height="16" rx="3" style="fill: #2F6B1A"></rect><text x="376" y="244">A40</text>
+    </g>
+    <circle cx="232" cy="336" r="16" style="fill: rgba(29,79,145,0.18)"></circle>
+    <circle cx="232" cy="336" r="7" style="fill: #1D4F91; stroke: #FFFFFF; stroke-width: 3"></circle>
+  </svg>
+
+  <sc-for list="{{ items }}" as="m" hint-placeholder-count="8">
+    <button type="button" onClick="{{ m.pick }}" aria-label="{{ m.aria }}" style="position: absolute; left: {{ m.left }}; top: {{ m.top }}; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+      <span style="width: 36px; height: 36px; border-radius: 18px; background: {{ m.sevBg }}; color: {{ m.sevFg }}; box-shadow: {{ m.ring }}; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="{{ m.iconD }}"></path></svg>
+      </span>
+      <sc-if value="{{ m.hasCount }}" hint-placeholder-val="{{ false }}">
+        <span style="position: absolute; left: -4px; top: -4px; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 10px; background: #1B2B4B; color: #FFFFFF; border: 2px solid #FFFFFF; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center">{{ m.count }}</span>
+      </sc-if>
+    </button>
+  </sc-for>
+
+  <div style="position: absolute; left: 0; right: 0; top: 0; padding: 12px 12px 0; display: flex; flex-direction: column; gap: 8px">
+    <div style="height: 48px; box-sizing: border-box; padding: 0 6px 0 16px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 4px rgba(27,31,39,0.25); display: flex; align-items: center; gap: 8px">
+      <label for="cord-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search street or postcode</label>
+      <input id="cord-search" type="search" value="{{ query }}" onChange="{{ onQuery }}" placeholder="Search street or postcode" style="flex: 1; min-width: 0; height: 44px; border: 0; outline: none; background: none; font: inherit; font-size: 16px; color: #1B1F27">
+      <span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #1D4F91; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5"></path></svg>
+      </span>
+    </div>
+    <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px">
+      <button type="button" onClick="{{ openFilters }}" style="flex: none; height: 36px; padding: 0 14px 0 12px; border: 1px solid #C4CBD3; border-radius: 18px; background: #FFFFFF; color: #1B1F27; font: inherit; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 2px rgba(27,31,39,0.15)">
+        <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 5px; background: {{ liveDot }}"></span>
+        <span>{{ liveLabel }}</span>
+      </button>
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="3">
+        <button type="button" onClick="{{ c.open }}" style="flex: none; height: 36px; padding: 0 14px; border: 1px solid {{ c.border }}; border-radius: 18px; background: {{ c.bg }}; color: {{ c.fg }}; font: inherit; font-weight: 500; cursor: pointer; box-shadow: 0 1px 2px rgba(27,31,39,0.15)">{{ c.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+    <section aria-label="Selected notification" style="position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 16px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 4px 16px rgba(27,31,39,0.28); display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: {{ sel.sevBg }}; color: {{ sel.sevFg }}; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="{{ sel.iconD }}"></path></svg>
+        </span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 600">{{ sel.title }}</h2>
+            <span style="padding: 2px 8px; border-radius: 10px; background: {{ sel.sevBg }}; color: {{ sel.sevFg }}; font-size: 11px; font-weight: 700; letter-spacing: 0.04em">{{ sel.sevLabel }}</span>
+          </div>
+          <span style="color: #55606E">{{ sel.location }}</span>
+        </div>
+        <button type="button" onClick="{{ clearSel }}" aria-label="Close" style="flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; border-radius: 22px; background: none; color: #55606E; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div style="display: flex; gap: 16px; color: #333A45">
+        <span>{{ sel.direction }}</span>
+        <span>{{ sel.distance }} mi away</span>
+        <span>{{ sel.time }}</span>
+      </div>
+      <button type="button" onClick="{{ sel.open }}" style="height: 48px; border: 0; border-radius: 24px; background: #2B3447; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">View details</button>
+    </section>
+  </sc-if>
+  <sc-if value="{{ showPeek }}" hint-placeholder-val="{{ true }}">
+    <button type="button" onClick="{{ goList }}" style="position: absolute; left: 12px; right: 12px; bottom: 12px; height: 56px; padding: 0 16px; border: 0; border-radius: 16px; background: #FFFFFF; color: #1B1F27; font: inherit; cursor: pointer; box-shadow: 0 4px 16px rgba(27,31,39,0.28); display: flex; align-items: center; justify-content: space-between">
+      <span style="font-size: 15px; font-weight: 600">{{ countLabel }}</span>
+      <span style="color: #1D4F91; font-weight: 600">View list</span>
+    </button>
+  </sc-if>
+  <sc-if value="{{ showMapEmpty }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 16px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 4px 16px rgba(27,31,39,0.28); display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <span style="font-size: 15px; font-weight: 600">Nothing available</span>
+      <button type="button" onClick="{{ clearFilters }}" style="height: 44px; padding: 0 16px; border: 1px solid #2B3447; border-radius: 22px; background: none; color: #2B3447; font: inherit; font-weight: 600; cursor: pointer">Clear filters</button>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- ============ LIST ============ -->
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+<header style="flex: none; height: 64px; box-sizing: border-box; padding: 0 8px 0 16px; background: #2B3447; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+  <h1 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em">Connected Open Road Data</h1>
+  <button type="button" onClick="{{ openKey }}" aria-label="Open key" style="flex: none; width: 48px; height: 48px; border: 0; border-radius: 24px; background: none; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17v.2"></path></svg>
+  </button>
+</header>
+<div style="flex: none; position: relative; padding: 12px 16px; background: #FFFFFF; border-bottom: 1px solid #D5DAE0; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <h2 style="margin: 0; font-size: 20px; font-weight: 600">Notifications</h2>
+    <span style="color: #55606E">{{ countLabel }} · {{ liveLabel }}</span>
+  </div>
+  <div style="display: flex; gap: 8px">
+    <button type="button" onClick="{{ openFilters }}" style="height: 44px; padding: 0 14px; border: 1px solid #55606E; border-radius: 22px; background: #FFFFFF; color: #1B1F27; font: inherit; font-weight: 500; cursor: pointer">Filters</button>
+    <button type="button" onClick="{{ toggleSort }}" aria-expanded="{{ sortOpen }}" style="height: 44px; padding: 0 14px; border: 1px solid #55606E; border-radius: 22px; background: #FFFFFF; color: #1B1F27; font: inherit; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M8 5v14M8 5L4.5 8.5M8 5l3.5 3.5M16 19V5M16 19l-3.5-3.5M16 19l3.5-3.5"></path></svg>
+      <span>Sort by</span>
+    </button>
+  </div>
+  <sc-if value="{{ sortOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; right: 16px; top: 62px; z-index: 5; width: 200px; padding: 8px 0; border-radius: 12px; background: #FFFFFF; box-shadow: 0 4px 16px rgba(27,31,39,0.28); display: flex; flex-direction: column">
+      <sc-for list="{{ sortOpts }}" as="o" hint-placeholder-count="4">
+        <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height: 48px; padding: 0 16px; border: 0; background: {{ o.bg }}; color: #1B1F27; font: inherit; font-size: 15px; font-weight: {{ o.weight }}; text-align: left; cursor: pointer">{{ o.label }}</button>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+  <sc-for list="{{ items }}" as="n" hint-placeholder-count="5">
+    <button type="button" onClick="{{ n.open }}" style="flex: none; padding: 16px; border: 1px solid #D5DAE0; border-radius: 16px; background: #FFFFFF; color: #1B1F27; font: inherit; text-align: left; cursor: pointer; display: flex; gap: 12px">
+      <span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: {{ n.sevBg }}; color: {{ n.sevFg }}; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="{{ n.iconD }}"></path></svg>
+      </span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+        <span style="display: flex; align-items: center; gap: 8px">
+          <span style="font-size: 16px; font-weight: 600">{{ n.title }}</span>
+          <span style="padding: 2px 8px; border-radius: 10px; background: {{ n.sevBg }}; color: {{ n.sevFg }}; font-size: 11px; font-weight: 700; letter-spacing: 0.04em">{{ n.sevLabel }}</span>
+          <span style="margin-left: auto; color: #333A45; font-weight: 600">{{ n.distance }} mi</span>
+        </span>
+        <sc-if value="{{ n.hasCount }}" hint-placeholder-val="{{ false }}">
+          <span style="display: flex; align-items: center; gap: 8px; color: #333A45">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round"><path d="M8 4h9a3 3 0 0 1 3 3v9M4 9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path></svg>
+            <span>{{ n.countLabel }}</span>
+          </span>
+        </sc-if>
+        <span style="display: flex; align-items: center; gap: 8px; color: #333A45">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"></path></svg>
+          <span>{{ n.location }}</span>
+        </span>
+        <span style="display: flex; align-items: center; gap: 8px; color: #333A45">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>
+          <span>{{ n.markerpost }}</span>
+        </span>
+        <span style="display: flex; align-items: center; gap: 8px; color: #333A45">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M18 18L6 6M6 15V6h9"></path></svg>
+          <span>{{ n.direction }}</span>
+        </span>
+        <span style="display: flex; align-items: center; gap: 8px; color: #333A45">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4"></path></svg>
+          <span>{{ n.time }}</span>
+        </span>
+        <sc-if value="{{ n.hasStatus }}" hint-placeholder-val="{{ false }}">
+          <span style="align-self: flex-start; padding: 4px 10px; border-radius: 12px; background: #E3ECF7; color: #173F75; font-size: 12px; font-weight: 600">{{ n.statusLabel }}</span>
+        </sc-if>
+      </span>
+    </button>
+  </sc-for>
+  <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 32px; text-align: center">
+      <h3 style="margin: 0; font-size: 18px; font-weight: 600">Nothing available</h3>
+      <p style="margin: 0; color: #55606E">No notifications match your search and filters.</p>
+      <button type="button" onClick="{{ clearFilters }}" style="height: 48px; padding: 0 20px; border: 1px solid #2B3447; border-radius: 24px; background: none; color: #2B3447; font: inherit; font-weight: 600; cursor: pointer">Clear filters</button>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- ============ BOTTOM NAV (map + list) ============ -->
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Main" style="flex: none; height: 72px; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #D5DAE0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+  <button type="button" onClick="{{ goMap }}" aria-pressed="{{ isMap }}" style="border: 0; background: none; color: #1B1F27; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+    <span style="width: 64px; height: 32px; border-radius: 16px; background: {{ navMapBg }}; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4zM9 4v13.5M15 6.5V20"></path></svg>
+    </span>
+    <span style="font-size: 12px; font-weight: {{ navMapWeight }}">Map</span>
+  </button>
+  <button type="button" onClick="{{ goList }}" aria-pressed="{{ isList }}" style="border: 0; background: none; color: #1B1F27; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+    <span style="width: 64px; height: 32px; border-radius: 16px; background: {{ navListBg }}; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.2M4 12h.2M4 18h.2"></path></svg>
+    </span>
+    <span style="font-size: 12px; font-weight: {{ navListWeight }}">Notifications</span>
+  </button>
+</nav>
+</sc-if>
+
+<!-- ============ DETAIL ============ -->
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<header style="flex: none; height: 64px; box-sizing: border-box; padding: 0 16px 0 8px; background: #2B3447; color: #FFFFFF; display: flex; align-items: center; gap: 4px">
+  <button type="button" onClick="{{ back }}" aria-label="Back" style="flex: none; width: 48px; height: 48px; border: 0; border-radius: 24px; background: none; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg>
+  </button>
+  <h1 style="margin: 0; font-size: 18px; font-weight: 600">Notification</h1>
+</header>
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+  <div style="flex: none; height: 168px; position: relative; overflow: hidden; background: #E9EEE8">
+    <svg aria-hidden="true" viewBox="0 0 412 168" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block">
+      <path d="M0 40C120 60 280 30 412 56" style="fill: none; stroke: #FFFFFF; stroke-width: 6; stroke-linecap: round"></path>
+      <path d="M90 168C120 110 160 60 150 0" style="fill: none; stroke: #FFFFFF; stroke-width: 5; stroke-linecap: round"></path>
+      <path d="M250 0C236 60 214 110 196 168" style="fill: none; stroke: #6C97C4; stroke-width: 22; stroke-linecap: round"></path>
+      <path d="M250 0C236 60 214 110 196 168" style="fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-dasharray: 8 8"></path>
+    </svg>
+    <span style="position: absolute; left: 196px; top: 62px; width: 44px; height: 44px; border-radius: 22px; background: {{ d.sevBg }}; color: {{ d.sevFg }}; box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 7px #1D4F91; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="{{ d.iconD }}"></path></svg>
+    </span>
+  </div>
+  <div style="padding: 20px 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em">{{ d.title }}</h2>
+        <span style="padding: 3px 10px; border-radius: 12px; background: {{ d.sevBg }}; color: {{ d.sevFg }}; font-size: 12px; font-weight: 700; letter-spacing: 0.04em">{{ d.sevLabel }}</span>
+      </div>
+      <p style="margin: 0; color: #333A45">{{ d.typeDesc }}</p>
+    </div>
+    <sc-if value="{{ d.hasStatus }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="padding: 12px 14px; border-radius: 12px; background: #E3ECF7; color: #173F75; font-weight: 600">{{ d.statusLabel }}</div>
+    </sc-if>
+    <sc-if value="{{ d.hasCount }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 12px 14px; border-radius: 12px; background: #F3F5F7; display: flex; align-items: center; gap: 10px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round"><path d="M8 4h9a3 3 0 0 1 3 3v9M4 9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path></svg>
+        <span>{{ d.countLabel }}, grouped into one area</span>
+      </div>
+    </sc-if>
+    <dl style="margin: 0; display: flex; flex-direction: column">
+      <div style="padding: 12px 0; border-top: 1px solid #D5DAE0; display: flex; flex-direction: column; gap: 2px">
+        <dt style="font-size: 12px; font-weight: 600; color: #55606E">Location</dt>
+        <dd style="margin: 0; font-size: 16px">{{ d.location }}</dd>
+      </div>
+      <div style="padding: 12px 0; border-top: 1px solid #D5DAE0; display: flex; flex-direction: column; gap: 2px">
+        <dt style="font-size: 12px; font-weight: 600; color: #55606E">Closest markerpost</dt>
+        <dd style="margin: 0; font-size: 16px">{{ d.markerpost }}</dd>
+      </div>
+      <div style="padding: 12px 0; border-top: 1px solid #D5DAE0; display: flex; flex-direction: column; gap: 2px">
+        <dt style="font-size: 12px; font-weight: 600; color: #55606E">Directionality</dt>
+        <dd style="margin: 0; font-size: 16px">{{ d.direction }}</dd>
+      </div>
+      <div style="padding: 12px 0; border-top: 1px solid #D5DAE0; display: flex; flex-direction: column; gap: 2px">
+        <dt style="font-size: 12px; font-weight: 600; color: #55606E">Date and time</dt>
+        <dd style="margin: 0; font-size: 16px">{{ d.time }}</dd>
+      </div>
+      <div style="padding: 12px 0; border-top: 1px solid #D5DAE0; display: flex; flex-direction: column; gap: 2px">
+        <dt style="font-size: 12px; font-weight: 600; color: #55606E">Distance from you</dt>
+        <dd style="margin: 0; font-size: 16px">{{ d.distance }} miles</dd>
+      </div>
+      <div style="padding: 12px 0; border-top: 1px solid #D5DAE0; display: flex; flex-direction: column; gap: 2px">
+        <dt style="font-size: 12px; font-weight: 600; color: #55606E">Region</dt>
+        <dd style="margin: 0; font-size: 16px">{{ d.region }}</dd>
+      </div>
+    </dl>
+  </div>
+</div>
+<div style="flex: none; padding: 12px 16px 16px; background: #FFFFFF; border-top: 1px solid #D5DAE0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+  <button type="button" onClick="{{ d.dismiss }}" style="height: 52px; border: 1px solid #2B3447; border-radius: 26px; background: #FFFFFF; color: #2B3447; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Nothing found</button>
+  <button type="button" onClick="{{ d.confirm }}" style="height: 52px; border: 0; border-radius: 26px; background: #2B3447; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Confirm on site</button>
+</div>
+</sc-if>
+
+<!-- ============ FILTERS ============ -->
+<sc-if value="{{ isFilters }}" hint-placeholder-val="{{ false }}">
+<header style="flex: none; height: 64px; box-sizing: border-box; padding: 0 8px; background: #2B3447; color: #FFFFFF; display: flex; align-items: center; gap: 4px">
+  <button type="button" onClick="{{ back }}" aria-label="Close filters" style="flex: none; width: 48px; height: 48px; border: 0; border-radius: 24px; background: none; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+  </button>
+  <h1 style="flex: 1; margin: 0; font-size: 18px; font-weight: 600">Filters</h1>
+  <button type="button" onClick="{{ clearFilters }}" style="height: 48px; padding: 0 12px; border: 0; background: none; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Clear all</button>
+</header>
+<div style="flex: 1; min-height: 0; overflow-y: auto; background: #FFFFFF; padding: 4px 16px 16px; display: flex; flex-direction: column">
+  <section style="padding: 16px 0; border-bottom: 1px solid #D5DAE0; display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 16px; font-weight: 600">Time</h2>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ timeOpts }}" as="t" hint-placeholder-count="2">
+        <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="height: 48px; border: 1px solid {{ t.border }}; border-radius: 24px; background: {{ t.bg }}; color: {{ t.fg }}; font: inherit; font-weight: 600; cursor: pointer">{{ t.label }}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ isPast }}" hint-placeholder-val="{{ false }}">
+      <div style="height: 48px; padding: 0 14px; border: 1px solid #55606E; border-radius: 8px; display: flex; align-items: center; gap: 10px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4"></path></svg>
+        <span style="font-size: 16px">4 June 2020 · 14:20</span>
+      </div>
+    </sc-if>
+  </section>
+  <section style="padding: 16px 0; border-bottom: 1px solid #D5DAE0; display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 16px; font-weight: 600">Severity</h2>
+    <div style="display: flex; flex-direction: column">
+      <sc-for list="{{ sevOpts }}" as="o" hint-placeholder-count="3">
+        <label style="min-height: 48px; display: flex; align-items: center; gap: 12px; cursor: pointer">
+          <input type="checkbox" checked="{{ o.on }}" onChange="{{ o.toggle }}" style="width: 22px; height: 22px; margin: 0; accent-color: #2B3447">
+          <span style="padding: 3px 10px; border-radius: 12px; background: {{ o.bg }}; color: {{ o.fg }}; font-size: 12px; font-weight: 700; letter-spacing: 0.04em">{{ o.label }}</span>
+        </label>
+      </sc-for>
+    </div>
+  </section>
+  <section style="padding: 16px 0; border-bottom: 1px solid #D5DAE0; display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 16px; font-weight: 600">Event type</h2>
+    <div style="display: flex; flex-direction: column">
+      <sc-for list="{{ typeOpts }}" as="o" hint-placeholder-count="8">
+        <label style="min-height: 48px; display: flex; align-items: center; gap: 12px; cursor: pointer">
+          <input type="checkbox" checked="{{ o.on }}" onChange="{{ o.toggle }}" style="width: 22px; height: 22px; margin: 0; accent-color: #2B3447">
+          <span style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #1B2B4B; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="{{ o.iconD }}"></path></svg>
+          </span>
+          <span style="font-size: 15px">{{ o.label }}</span>
+        </label>
+      </sc-for>
+    </div>
+  </section>
+  <section style="padding: 16px 0; display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 16px; font-weight: 600">Regions</h2>
+    <div style="display: flex; flex-direction: column">
+      <label style="min-height: 48px; display: flex; align-items: center; gap: 12px; cursor: pointer">
+        <input type="checkbox" checked="{{ allRegions }}" onChange="{{ toggleAllRegions }}" style="width: 22px; height: 22px; margin: 0; accent-color: #2B3447">
+        <span style="font-size: 15px; font-weight: 600">All</span>
+      </label>
+      <sc-for list="{{ regionOpts }}" as="o" hint-placeholder-count="6">
+        <label style="min-height: 48px; display: flex; align-items: center; gap: 12px; cursor: pointer">
+          <input type="checkbox" checked="{{ o.on }}" onChange="{{ o.toggle }}" style="width: 22px; height: 22px; margin: 0; accent-color: #2B3447">
+          <span style="font-size: 15px">{{ o.label }}</span>
+        </label>
+      </sc-for>
+    </div>
+  </section>
+</div>
+<div style="flex: none; padding: 12px 16px 16px; background: #FFFFFF; border-top: 1px solid #D5DAE0; display: flex; flex-direction: column">
+  <button type="button" onClick="{{ back }}" style="height: 52px; border: 0; border-radius: 26px; background: #2B3447; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ applyLabel }}</button>
+</div>
+</sc-if>
+
+<!-- ============ KEY ============ -->
+<sc-if value="{{ isKey }}" hint-placeholder-val="{{ false }}">
+<header style="flex: none; height: 64px; box-sizing: border-box; padding: 0 16px 0 8px; background: #2B3447; color: #FFFFFF; display: flex; align-items: center; gap: 4px">
+  <button type="button" onClick="{{ back }}" aria-label="Close key" style="flex: none; width: 48px; height: 48px; border: 0; border-radius: 24px; background: none; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+  </button>
+  <h1 style="margin: 0; font-size: 18px; font-weight: 600">Key</h1>
+</header>
+<div style="flex: 1; min-height: 0; overflow-y: auto; background: #FFFFFF; padding: 20px 16px 24px; display: flex; flex-direction: column; gap: 24px">
+  <section style="display: flex; flex-direction: column; gap: 16px">
+    <h2 style="margin: 0; font-size: 18px; font-weight: 600">Severity level</h2>
+    <sc-for list="{{ sevOpts }}" as="o" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px">
+        <span style="padding: 3px 12px; border-radius: 12px; background: {{ o.bg }}; color: {{ o.fg }}; font-size: 12px; font-weight: 700; letter-spacing: 0.04em">{{ o.label }}</span>
+        <p style="margin: 0; color: #333A45">{{ o.desc }}</p>
+      </div>
+    </sc-for>
+  </section>
+  <section style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid #D5DAE0">
+    <h2 style="margin: 0; font-size: 18px; font-weight: 600">Event type</h2>
+    <sc-for list="{{ typeOpts }}" as="o" hint-placeholder-count="8">
+      <div style="display: flex; gap: 12px">
+        <span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #1B2B4B; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="{{ o.iconD }}"></path></svg>
+        </span>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h3 style="margin: 0; font-size: 15px; font-weight: 600">{{ o.label }}</h3>
+          <p style="margin: 0; color: #333A45">{{ o.desc }}</p>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ tapOn }}" hint-placeholder-val="{{ false }}">
+  <span aria-hidden="true" style="position: absolute; z-index: 20; left: {{ tapLeft }}; top: {{ tapTop }}; width: 52px; height: 52px; border-radius: 26px; background: rgba(29,79,145,0.32); border: 2px solid #FFFFFF; box-shadow: 0 0 0 2px rgba(29,79,145,0.55); pointer-events: none; animation: cordTap 550ms ease-out both"></span>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["map","list","detail","filters","key"],"default":"map","section":"Prototype"},"autoplay":{"editor":"boolean","default":false,"section":"Prototype"},"$preview":{"width":412,"height":892}}'>
+class Component extends DCLogic {
+  state = { screen: null, from: null, selected: null, detail: null, query: '', sort: 'nearest', sortOpen: false, sevOff: {}, typeOff: {}, regionOff: {}, live: true, status: {}, tap: null };
+
+  script() {
+    const clean = { screen: 'map', from: null, selected: null, detail: null, query: '', sort: 'nearest', sortOpen: false, sevOff: {}, typeOff: {}, regionOff: {}, live: true, status: {} };
+    return [
+      { x: 214, y: 326, set: { selected: 'n1' } },
+      { x: 206, y: 768, set: { screen: 'detail', detail: 'n1', from: 'map' } },
+      { x: 305, y: 850, set: { status: { n1: 'Confirmed on site · sent to control room' } } },
+      { x: 32, y: 32, set: { screen: 'map', from: null, selected: null } },
+      { x: 309, y: 856, set: { screen: 'list', from: 'map' } },
+      { x: 262, y: 98, set: { screen: 'filters', from: 'list' } },
+      { x: 27, y: 354, set: { sevOff: { low: true } } },
+      { x: 206, y: 850, set: { screen: 'list', from: null } },
+      { x: 380, y: 32, set: { screen: 'key', from: 'list' } },
+      { x: 32, y: 32, set: clean }
+    ];
+  }
+
+  componentDidMount() {
+    const on = this.props.autoplay;
+    if (!on || on === 'false' || on === '0') return;
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) return;
+    this.stepIndex = 0;
+    this.timer = setInterval(() => this.tick(), 2400);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    clearTimeout(this.tapTimer);
+  }
+
+  tick() {
+    const steps = this.script();
+    const st = steps[this.stepIndex % steps.length];
+    this.stepIndex += 1;
+    this.setState({ tap: { x: st.x, y: st.y } });
+    this.tapTimer = setTimeout(() => this.setState(Object.assign({ tap: null }, st.set)), 550);
+  }
+
+  stopAuto = () => {
+    if (!this.timer) return;
+    clearInterval(this.timer);
+    clearTimeout(this.tapTimer);
+    this.timer = null;
+    if (this.state.tap) this.setState({ tap: null });
+  };
+
+  types() {
+    return [
+      { id: 'accident', short: 'Accident', label: 'Unprotected accident area', d: 'M12 3l2 5 5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2z', desc: 'The area where an accident has occurred, and which has not yet been secured by the competent authority.' },
+      { id: 'obstacle', short: 'Obstruction', label: 'Animal, people, obstacles, debris on the road', d: 'M4 9l8-4 8 4v8l-8 4-8-4V9zM4 9l8 4 8-4M12 13v8', desc: 'Any situation where animals, debris, obstacles or people are positioned on the road where one would not expect to find them, so that an emergency manoeuvre might be required to avoid them.' },
+      { id: 'visibility', short: 'Reduced visibility', label: 'Reduced visibility', d: 'M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4 4l16 16', desc: 'Visibility affected by any condition that reduces the sight range of drivers and which might affect safe driving.' },
+      { id: 'blockage', short: 'Road blockage', label: 'Unmanaged blockage of a road', d: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM7 12h10', desc: 'Any blockage of a road, partial or total, which has not been adequately secured and signposted.' },
+      { id: 'slippery', short: 'Slippery road', label: 'Slippery road', d: 'M6 5c2 2.3 2 4.7 0 7s-2 4.700 0 7M12 5c2 2.3 2 4.7 0 7s-2 4.700 0 7M18 5c2 2.3 2 4.7 0 7s-2 4.700 0 7', desc: 'Any unforeseen condition of the road surface which makes it slippery for a certain amount of time, causing low adherence of the vehicle to the road.' },
+      { id: 'roadworks', short: 'Roadworks', label: 'Short term roadworks', d: 'M10 4h4l4 14H6L10 4zM4 20h16M8.500 10h7M7.500 14h9', desc: 'Any temporary road works that are carried out on the road or on the side of the road and which are indicated only by minimum signing because of the short-term nature of these works.' },
+      { id: 'wrongway', short: 'Wrong way driver', label: 'Wrong way driver', d: 'M7 20V9a4.500 4.500 0 0 1 9 0v9M12.500 14.500L16 18l3.500-3.500', desc: 'A vehicle travelling on the wrong side of a divided carriageway against the oncoming traffic.' },
+      { id: 'weather', short: 'Weather', label: 'Exceptional weather conditions', d: 'M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M10 5l2 2 2-2M10 19l2-2 2 2', desc: 'Unusual, severe or unseasonal weather conditions which might affect safe driving.' }
+    ];
+  }
+
+  sevs() {
+    return [
+      { id: 'high', label: 'HIGH', rank: 0, bg: '#C8102E', fg: '#FFFFFF', desc: 'An incident on the Strategic Road Network that presents an immediate risk to drivers requiring immediate attention.' },
+      { id: 'medium', label: 'MEDIUM', rank: 1, bg: '#FFCD00', fg: '#1B1F27', desc: 'An incident on the Strategic Road Network that presents a risk to drivers requiring attention.' },
+      { id: 'low', label: 'LOW', rank: 2, bg: '#2F6B1A', fg: '#FFFFFF', desc: 'An incident on the Strategic Road Network that presents little risk and requires attention when possible.' }
+    ];
+  }
+
+  regions() {
+    return ['East', 'East Midlands', 'North West', 'South West', 'West Midlands', 'Yorkshire and North East'];
+  }
+
+  data() {
+    return [
+      { id: 'n1', type: 'accident', sev: 'high', location: 'M5 J10 to J11, Gloucestershire', markerpost: 'M5 81/4 A', direction: 'Northbound', time: 'Today, 14:12', mins: 2, distance: 1.2, region: 'South West', x: 214, y: 262 },
+      { id: 'n8', type: 'obstacle', sev: 'medium', location: 'M5 J11A to J12, Gloucestershire', markerpost: 'M5 89/7 B', direction: 'Southbound', time: 'Today, 14:01', mins: 13, distance: 2.6, region: 'South West', x: 199, y: 404 },
+      { id: 'n2', type: 'slippery', sev: 'medium', count: 10, location: 'M5 J12 to J13, Gloucestershire', markerpost: 'M5 95/1 B', direction: 'Southbound', time: 'Today, 14:05', mins: 9, distance: 3.4, region: 'South West', x: 183, y: 482 },
+      { id: 'n3', type: 'roadworks', sev: 'low', location: 'A417 Brockworth bypass', markerpost: 'A417 12/3 A', direction: 'Eastbound', time: 'Today, 13:40', mins: 34, distance: 5.1, region: 'South West', x: 296, y: 372 },
+      { id: 'n4', type: 'wrongway', sev: 'high', location: 'M4 J15 to J16, Wiltshire', markerpost: 'M4 121/6 A', direction: 'Westbound on eastbound carriageway', time: 'Today, 14:16', mins: 0, distance: 7.8, region: 'South West', x: 258, y: 592 },
+      { id: 'n5', type: 'weather', sev: 'medium', location: 'M50 J1 to J2, Worcestershire', markerpost: 'M50 4/8 B', direction: 'Westbound', time: 'Today, 13:55', mins: 19, distance: 9.0, region: 'West Midlands', x: 122, y: 158 },
+      { id: 'n6', type: 'visibility', sev: 'low', location: 'A40 Andoversford', markerpost: 'A40 31/2 A', direction: 'Eastbound', time: 'Today, 13:20', mins: 54, distance: 11.3, region: 'South West', x: 340, y: 254 },
+      { id: 'n7', type: 'blockage', sev: 'high', location: 'M4 J18 to J19, South Gloucestershire', markerpost: 'M4 162/0 B', direction: 'Westbound', time: 'Today, 14:09', mins: 5, distance: 14.6, region: 'South West', x: 96, y: 598 }
+    ];
+  }
+
+  toggleIn(key, id) {
+    const next = Object.assign({}, this.state[key]);
+    next[id] = !next[id];
+    this.setState({ [key]: next });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const screen = s.screen ?? this.props.start ?? 'map';
+    const types = this.types();
+    const sevs = this.sevs();
+    const regions = this.regions();
+    const typeMap = {};
+    types.forEach((t) => { typeMap[t.id] = t; });
+    const sevMap = {};
+    sevs.forEach((v) => { sevMap[v.id] = v; });
+
+    const go = (to) => () => this.setState({ screen: to, from: screen, sortOpen: false });
+    const setStatus = (id, text) => () => {
+      const next = Object.assign({}, s.status);
+      next[id] = text;
+      this.setState({ status: next });
+    };
+
+    const all = this.data().map((n) => {
+      const t = typeMap[n.type];
+      const v = sevMap[n.sev];
+      const st = s.status[n.id];
+      return Object.assign({}, n, {
+        title: t.short,
+        typeDesc: t.desc,
+        iconD: t.d,
+        typeOrder: types.indexOf(t),
+        sevBg: v.bg,
+        sevFg: v.fg,
+        sevLabel: v.label,
+        rank: v.rank,
+        distance: n.distance.toFixed(1),
+        dist: n.distance,
+        hasCount: !!n.count,
+        countLabel: n.count ? n.count + ' reported slippery roads' : '',
+        left: (n.x - 22) + 'px',
+        top: (n.y - 22) + 'px',
+        ring: s.selected === n.id ? '0 0 0 4px #FFFFFF, 0 0 0 7px #1D4F91' : '0 0 0 2px #FFFFFF, 0 2px 6px rgba(27,31,39,0.35)',
+        aria: t.short + ', ' + v.label.toLowerCase() + ' severity, ' + n.location,
+        hasStatus: !!st,
+        statusLabel: st || '',
+        pick: () => this.setState({ selected: n.id }),
+        open: () => this.setState({ screen: 'detail', detail: n.id, from: screen === 'detail' ? 'map' : screen, sortOpen: false }),
+        confirm: setStatus(n.id, 'Confirmed on site · sent to control room'),
+        dismiss: setStatus(n.id, 'Nothing found on site · sent to control room')
+      });
+    });
+
+    const q = s.query.trim().toLowerCase();
+    const items = all.filter((n) => !s.sevOff[n.sev] && !s.typeOff[n.type] && !s.regionOff[n.region] && (!q || (n.location + ' ' + n.title + ' ' + n.markerpost).toLowerCase().indexOf(q) !== -1));
+    const sorters = {
+      nearest: (a, b) => a.dist - b.dist,
+      latest: (a, b) => a.mins - b.mins,
+      severity: (a, b) => a.rank - b.rank || a.dist - b.dist,
+      type: (a, b) => a.typeOrder - b.typeOrder || a.dist - b.dist
+    };
+    items.sort(sorters[s.sort] || sorters.nearest);
+
+    const sel = items.find((n) => n.id === s.selected) || null;
+    const d = all.find((n) => n.id === (s.detail ?? 'n1')) || all[0];
+    const isMap = screen === 'map';
+    const isList = screen === 'list';
+    const isEmpty = items.length === 0;
+    const anyOff = (o) => Object.keys(o).some((k) => o[k]);
+    const chip = (label, active) => ({
+      label: label,
+      bg: active ? '#2B3447' : '#FFFFFF',
+      fg: active ? '#FFFFFF' : '#1B1F27',
+      border: active ? '#2B3447' : '#C4CBD3',
+      open: go('filters')
+    });
+    const seg = (label, on, pick) => ({
+      label: label, on: on, pick: pick,
+      bg: on ? '#2B3447' : '#FFFFFF',
+      fg: on ? '#FFFFFF' : '#1B1F27',
+      border: on ? '#2B3447' : '#55606E'
+    });
+    const sortNames = [['nearest', 'Nearest'], ['latest', 'Latest'], ['severity', 'Severity'], ['type', 'Event type']];
+    const countLabel = items.length + (items.length === 1 ? ' notification' : ' notifications');
+
+    return {
+      stopAuto: this.stopAuto,
+      tapOn: !!s.tap,
+      tapLeft: s.tap ? (s.tap.x - 26) + 'px' : '0px',
+      tapTop: s.tap ? (s.tap.y - 26) + 'px' : '0px',
+      isMap: isMap,
+      isList: isList,
+      isDetail: screen === 'detail',
+      isFilters: screen === 'filters',
+      isKey: screen === 'key',
+      showNav: isMap || isList,
+      navMapBg: isMap ? '#D6E2F3' : 'transparent',
+      navListBg: isList ? '#D6E2F3' : 'transparent',
+      navMapWeight: isMap ? 700 : 500,
+      navListWeight: isList ? 700 : 500,
+      goMap: go('map'),
+      goList: go('list'),
+      openKey: go('key'),
+      openFilters: go('filters'),
+      back: () => this.setState({ screen: s.from && s.from !== screen ? s.from : 'map', from: null, sortOpen: false }),
+
+      items: items,
+      isEmpty: isEmpty,
+      countLabel: countLabel,
+      applyLabel: 'Show ' + countLabel,
+      query: s.query,
+      onQuery: (e) => this.setState({ query: e.target.value, selected: null }),
+
+      sel: sel || d,
+      hasSel: !!sel,
+      showPeek: !sel && !isEmpty,
+      showMapEmpty: !sel && isEmpty,
+      clearSel: () => this.setState({ selected: null }),
+      d: d,
+
+      liveLabel: s.live ? 'Live' : '4 Jun 2020, 14:20',
+      liveDot: s.live ? '#2F6B1A' : '#55606E',
+      isPast: !s.live,
+      timeOpts: [
+        seg('Live', s.live, () => this.setState({ live: true })),
+        seg('Past date and time', !s.live, () => this.setState({ live: false }))
+      ],
+      chips: [chip('Regions', anyOff(s.regionOff)), chip('Severity', anyOff(s.sevOff)), chip('Event type', anyOff(s.typeOff))],
+
+      sortOpen: s.sortOpen,
+      toggleSort: () => this.setState({ sortOpen: !s.sortOpen }),
+      sortOpts: sortNames.map((p) => ({
+        label: p[1],
+        on: s.sort === p[0],
+        bg: s.sort === p[0] ? '#E3ECF7' : '#FFFFFF',
+        weight: s.sort === p[0] ? 700 : 400,
+        pick: () => this.setState({ sort: p[0], sortOpen: false })
+      })),
+
+      sevOpts: sevs.map((v) => ({ label: v.label, desc: v.desc, bg: v.bg, fg: v.fg, on: !s.sevOff[v.id], toggle: () => this.toggleIn('sevOff', v.id) })),
+      typeOpts: types.map((t) => ({ label: t.label, desc: t.desc, iconD: t.d, on: !s.typeOff[t.id], toggle: () => this.toggleIn('typeOff', t.id) })),
+      regionOpts: regions.map((r) => ({ label: r, on: !s.regionOff[r], toggle: () => this.toggleIn('regionOff', r) })),
+      allRegions: !anyOff(s.regionOff),
+      toggleAllRegions: () => {
+        const next = {};
+        if (!anyOff(s.regionOff)) regions.forEach((r) => { next[r] = true; });
+        this.setState({ regionOff: next });
+      },
+      clearFilters: () => this.setState({ sevOff: {}, typeOff: {}, regionOff: {}, query: '', live: true, selected: null })
+    };
+  }
+}
+</script>
+</body>
+</html>
