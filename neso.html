@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI tools for Great Britain's energy system · Case Study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preload" href="assets/69cf2f3ba9108901963ca83699d9c30d.ttf" as="font" type="font/ttf" crossorigin="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=Forum&amp;display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Univers';src:url(assets/69cf2f3ba9108901963ca83699d9c30d.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+body{margin:0;background:#ffffff}
+a{color:#11110f;text-decoration:none}a:hover{color:#706f69}
+.site{--ink:#11110f;--muted:#706f69;--line:rgba(17,17,15,.22);--bg:#ffffff;--pill:#f4f1e9;--pill-dark:#2a2a28;--green:#20a75a;--panel:#efefec;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-variation-settings:"opsz" 14;font-weight:400;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Univers',Helvetica,Arial,sans-serif;font-weight:400;font-style:normal}
+.sans{font-family:'DM Sans',system-ui,sans-serif;font-variation-settings:"opsz" 14;font-weight:400;font-style:normal}
+.eyebrow{margin:0;font-size:12px;line-height:17.28px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-family:'DM Sans',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+img{display:block;width:100%;height:auto}
+strong,b{font-weight:600}
+
+/* Same page-frame rules as the homepage and the other case studies */
+.wrap{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start}
+.main{flex:1 1 auto;min-width:0;max-width:860px;padding:24px;padding-bottom:96px;box-sizing:border-box}
+
+.side{flex:0 0 160px;width:160px;position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:24px;border-left:1px solid var(--line);background:var(--bg);display:grid;grid-template-rows:auto minmax(16px,1fr) auto minmax(48px,5fr) auto;justify-items:start}
+.side-logo{grid-row:1;font-style:normal;font-size:32px;line-height:32px;align-self:flex-start}
+.side-nav{grid-row:3;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.side-nav a{font-size:16px;line-height:24px}
+.side-social{grid-row:5;align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.side-social a{font-size:16px;line-height:24px}
+/* Email me: a button that copies the address; reset so it looks and behaves exactly like the sidebar links */
+.side-email{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;margin:0;padding:0;font:inherit;font-size:16px;line-height:24px;color:#11110f;text-align:left;cursor:pointer;align-self:flex-start}
+.side-email:hover{color:#706f69}
+.side-email-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.side-email-fallback{margin:0;font-size:12px;line-height:18px;color:var(--muted)}
+.side-email-fallback[hidden]{display:none}
+.side-email-address{display:block;color:var(--ink);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+
+.mhead{display:none;align-items:center;justify-content:space-between;padding:13.6px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.mhead-logo{font-style:normal;font-size:24px;line-height:36px}
+
+/* Back button: understated pill, reusing the site's pill token, with an intentional hover shift */
+.back-pill{display:inline-flex;align-items:center;padding:16px 36px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-size:16px;line-height:24px;letter-spacing:.02em;transition:background .25s ease,color .25s ease,transform .25s cubic-bezier(.2,.7,.2,1)}
+.back-pill:hover,.back-pill:focus-visible{background:var(--ink);color:var(--bg);transform:translateX(-3px)}
+.back-pill:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.back-pill:active{transform:translateX(-1px) scale(.97)}
+
+/* Shared case-study header: title and intro on the first row, project details on a second row beneath them */
+.cs-hero{display:flex;flex-direction:column;gap:56px;padding:88px 0 0}
+.cs-hero-lead{display:flex;flex-direction:column;gap:32px}
+.cs-meta{margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px 32px;padding-top:24px}
+.cs-meta > div{display:flex;flex-direction:column;gap:6px}
+.cs-meta dd{line-height:1.5}
+
+/* Case-study section rhythm, reusing the homepage's .sec / .sec-head components */
+.sec{padding-top:64px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-top:1px solid var(--ink);padding:13.6px 0;min-height:44.5px;box-sizing:border-box}
+.cs-body{padding-top:32px;display:flex;flex-direction:column;gap:24px}
+/* Every section title, secondary heading and body block spans the full content column; no element sets its own width. */
+.cs-body > :is(h2,h3,h4,p,ul,ol),.cs-body > div > :is(h2,h3,h4,p,ul,ol){width:100%;max-width:none}
+.cs-body > h3{margin-top:16px!important}
+
+/* Case-specific: platform cards, service blueprint, research figures, phase outputs and results */
+.ds-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ds-phases{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.ds-card{background:#fff;padding:28px;display:flex;flex-direction:column;gap:12px}
+.ds-card h4{margin:0;font-size:20px;line-height:1.25;font-weight:400}
+.ds-card p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
+.ds-figs{margin:8px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ds-figs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ds-figs > div{display:flex;flex-direction:column;gap:6px}
+.ds-figs dt{font-size:32px;line-height:1.05;letter-spacing:-.02em}
+.ds-figs dd{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.ds-flow-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.ds-flow-wrap:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.ds-flow{display:grid;grid-template-columns:1.3fr repeat(6,.7833fr);min-width:720px;border:1px solid #c4c4c4}
+.ds-row{display:contents}
+.ds-row > div{padding:8px 12px;border-right:1px solid #c4c4c4;border-bottom:1px solid #c4c4c4;font-size:12px;line-height:1.4}
+.ds-row > div:last-child{border-right:0}
+.ds-row:last-child > div{border-bottom:0}
+.ds-h{background:#fafafa;font-weight:600}
+.ds-actor{background:#fff;display:flex;flex-direction:column;gap:2px}
+.ds-actor span{font-weight:600}
+.ds-actor small{font-size:12px;line-height:1.3;color:var(--muted)}
+.ds-c.sp{background:#fdecef;color:#8a3b4c}
+.ds-c.cab{background:#fdf6e0;color:#8a6d1f}
+.ds-c.gov{background:#e9f5ea;color:#2f6b3c}
+.ds-c.idle{background:#fafafa;color:var(--muted);font-style:normal}
+.ds-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.ds-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.ds-pair figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.ds-crop{aspect-ratio:4/3;overflow:hidden}
+.ds-crop img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.ds-fig{margin:0;display:flex;flex-direction:column;gap:12px}
+.ds-fig img{width:100%;height:auto}
+.ds-cap{font-size:16px;line-height:1.5;color:var(--muted)}
+.ds-link{border-bottom:1px solid currentColor;padding-bottom:2px}
+.ds-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ds-result{background:#fff;padding:28px;display:flex;flex-direction:column;gap:10px}
+.ds-result-num{font-size:44px;line-height:1.05;letter-spacing:-.02em}
+.ds-result h3{margin:0;font-size:16px;line-height:1.45;font-weight:400;color:var(--muted)}
+.ds-live{background:var(--ink);color:var(--bg);padding:40px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.ds-live .eyebrow{color:#b1b4b6}
+.ds-live h3{margin:0;font-size:24px;line-height:1.25;font-weight:500}
+.ds-live a{color:var(--bg);border-bottom:1px solid currentColor;padding-bottom:2px}
+.ds-live a:hover{color:#d6d4cd}
+
+/* Mid widths: four-up grids drop to two columns */
+@media (max-width:1100px){
+.ds-results,.ds-figs.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Large desktop: use more of the available width, exactly as the homepage does */
+@media (min-width:1600px){
+.wrap{max-width:min(92vw,1920px)}
+.main{max-width:1180px;padding-left:48px;padding-right:48px}
+.side{width:160px;flex:0 0 160px}
+}
+
+/* Large monitors (1440px and up): section dividers and media keep the full content width; titles, body text and text-led blocks keep an 812px reading measure, and the top section keeps its standard-desktop proportions. Left alignment is unchanged. */
+@media (min-width:1440px){
+.site{--cs-measure:812px}
+.cs-hero{max-width:var(--cs-measure)}
+.cs-body > :not(figure):not(:has(img,video,iframe,figure)){max-width:var(--cs-measure)}
+}
+
+/* Tablet: header nav replaces the side column */
+@media (max-width:1079px){
+.wrap{display:block}
+.side{display:none}
+.mhead{display:flex;padding:13.6px 24px}
+.main{max-width:none}
+}
+
+/* Mobile: matches the homepage's 402px Figma frame breakpoint */
+@media (max-width:767px){
+.cs-hero{padding:56px 0 0;gap:40px}
+.cs-meta{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mhead{padding:13.6px 20px}
+.main{padding:20px;padding-bottom:64px}
+.sec-head{min-height:45.9px}
+.ds-cards,.ds-pair{grid-template-columns:minmax(0,1fr)}
+.ds-figs,.ds-figs.four{grid-template-columns:minmax(0,1fr);gap:16px}
+.ds-card,.ds-result{padding:20px}
+.ds-live{padding:28px}
+}
+
+/* NESO-specific: framed screens, challenge callout, three-up cards and screen grid */
+.neso-hero{padding-top:56px}
+.neso-frame{border:1px solid var(--line);background:#fff;overflow:hidden}
+.neso-frame img{width:100%;height:auto}
+.ds-cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.neso-callout{background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:10px}
+.neso-callout p{margin:0;font-size:20px;line-height:1.5;font-weight:500;text-wrap:pretty}
+.neso-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;align-items:start}
+.neso-shots figure{margin:0;display:flex;flex-direction:column;gap:10px}
+@media (max-width:1100px){.ds-cards.three{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){.neso-hero{padding-top:40px}.neso-shots{grid-template-columns:minmax(0,1fr)}.neso-callout{padding:20px}}
+
+/* Case-study sidebar: links to this page's own sections; the one in view is underlined */
+.cs-section[id]{scroll-margin-top:24px}
+.side-nav a.is-active{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+/* More case studies */
+.cs-next{padding-bottom:40px}
+.cs-next-list{list-style:none;margin:0;padding:24px 0 0}
+.cs-next-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:24px;padding:28px 0;border-top:1px solid var(--line);color:var(--ink);transition:opacity .35s ease}
+.cs-next-list li:last-child .cs-next-item{border-bottom:1px solid var(--line)}
+.cs-next-item:hover,.cs-next-item:focus-visible{color:var(--ink)}
+.cs-next-title{display:inline;justify-self:start;font-size:28px;line-height:1.2;padding-bottom:2px;background:linear-gradient(currentColor,currentColor) no-repeat 0 100% / 0 1px;transition:transform .45s cubic-bezier(.2,.7,.2,1),background-size .45s cubic-bezier(.2,.7,.2,1)}
+.cs-next-meta{display:flex;align-items:baseline;gap:24px}
+.cs-next-meta .eyebrow{white-space:nowrap}
+.cs-next-arrow{display:inline-block;font-family:'DM Sans',system-ui,sans-serif;font-size:24px;line-height:24px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.cs-next-list:hover .cs-next-item:not(:hover),.cs-next-list:focus-within .cs-next-item:not(:focus-visible):not(:hover){opacity:.35}
+.cs-next-item:hover .cs-next-title,.cs-next-item:focus-visible .cs-next-title{transform:translateX(14px);background-size:100% 1px}
+.cs-next-item:hover .cs-next-arrow,.cs-next-item:focus-visible .cs-next-arrow{transform:translate(4px,-4px)}
+.cs-next-item:focus-visible,.cs-next .sec-head a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media (max-width:767px){
+.cs-next-item{grid-template-columns:minmax(0,1fr) 24px;column-gap:12px;row-gap:8px;padding:22px 0;align-items:start}
+.cs-next-title{font-size:24px;grid-column:1}
+.cs-next-meta{display:contents}
+.cs-next-meta .eyebrow{grid-column:1;grid-row:2;white-space:normal}
+.cs-next-arrow{grid-column:2;grid-row:1;justify-self:end}
+}
+@media (prefers-reduced-motion:reduce){.cs-next-title,.cs-next-arrow{transition:none}.cs-next-item:hover .cs-next-title,.cs-next-item:focus-visible .cs-next-title,.cs-next-item:hover .cs-next-arrow,.cs-next-item:focus-visible .cs-next-arrow{transform:none}}
+
+/* Motion polish: page content fades out as you leave and settles in when the next page is ready (the sidebar stays put), gentle scrolling and one hover timing across the site; reduced motion keeps only plain fades */
+.main{animation:ag-in .4s cubic-bezier(.2,.7,.2,1) backwards}
+html.ag-leaving .main{opacity:0;transition:opacity .18s ease}
+@keyframes ag-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes ag-fade{from{opacity:0}}
+:where(a){transition:color .2s ease,opacity .2s ease}
+.side-email,.talk{transition:color .2s ease}
+.side-nav a{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:5px;transition:color .2s ease,text-decoration-color .25s ease}
+.side-nav a.is-active{text-decoration-color:currentColor}
+:where(a,button):focus-visible{outline:2px solid var(--ink,#11110f);outline-offset:4px}
+@media (hover:none){
+.cs-next-list:hover .cs-next-item:not(:hover){opacity:1}
+.cs-next-item:hover .cs-next-title,.cs-next-item:hover .cs-next-arrow{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.main{animation-name:ag-fade;animation-duration:.25s}
+.back-pill,.back-pill:hover,.back-pill:focus-visible,.back-pill:active{transform:none}
+}
+</style>
+</helmet>
+<div class="site">
+  <header class="mhead">
+    <a class="mhead-logo serif" href="index.html" aria-label="Ana García, home">AG</a>
+  </header>
+
+  <div class="wrap" id="top">
+    <main class="main">
+
+      <a href="index.html" class="back-pill sans">Back</a>
+
+      <header class="cs-hero">
+        <div class="cs-hero-lead">
+          <h1 class="serif" style="margin: 0; font-style: normal; font-size: clamp(40px, 7vw, 80px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 400">AI tools for Great Britain's energy&nbsp;system</h1>
+          <p class="lead" style="margin: 0; font-size: 18px; line-height: 1.5; color: #11110f; max-width: 48ch; text-wrap: pretty;">Two AI product concepts for the National Energy System Operator, taken from co-design workshops to working prototypes in three months: one helps planners model energy pathways, the other helps control-room operators act on machine-learning forecasts.</p>
+        </div>
+        <dl class="cs-meta">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <dt class="eyebrow" style="margin:0">Role</dt>
+            <dd style="margin: 0; font-size: 16px;">Lead Product Designer</dd>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <dt class="eyebrow" style="margin:0">Client</dt>
+            <dd style="margin: 0; font-size: 16px;">National Energy System Operator (NESO)</dd>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <dt class="eyebrow" style="margin:0">Disciplines</dt>
+            <dd style="margin: 0; font-size: 16px;">Co-design workshops · AI experience design · Product design · Prototyping</dd>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <dt class="eyebrow" style="margin:0">Timeline</dt>
+            <dd style="margin: 0; font-size: 16px;">3 months, 2025</dd>
+          </div>
+        </dl>
+      </header>
+
+      <figure class="ds-fig neso-hero">
+        <div class="neso-frame"><img src="assets/0372c5b5587d9dfe4adf9ce40d6c445f.webp" alt="AI advisor screen showing a map of Westminster by income level, with suggestions to add charging ports in Oxford Circus, Pimlico and Paddington"></div>
+        <figcaption class="ds-cap">The planning advisor reads a council's energy plan and suggests a fairer spread of charging ports, with each option one click from a feasibility check.</figcaption>
+      </figure>
+
+      <section class="cs-section sec" id="context">
+        <div class="sec-head"><span class="cs-label eyebrow">Context</span></div>
+        <div class="cs-body">
+          <h2 class="sans" style="margin: 0; font-size: 32px; line-height: 1.18; font-weight: 500;">A new operator with a whole-system mandate</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; text-wrap: pretty; color: #11110f;">NESO became Great Britain's independent energy system operator in October 2024. It plans the electricity and gas networks, runs the electricity system in real time and is taking on new strategic planning roles at national, regional and local level. Data and AI sit among its core activities, and its AI roadmap sets out where machine learning could change how that work gets done.</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; text-wrap: pretty; color: #11110f;">I worked on two use cases from that roadmap. The first was for strategic energy planning, where building an energy plan took up large amounts of team time and any change to an input meant significant rework. The second was for the control room, where operators would be asked to choose between dispatch scenarios generated by machine learning rather than by the tools they knew.</p>
+          <div class="neso-callout">
+            <span class="eyebrow">The challenge</span>
+            <p>How do you design AI tools that people in a highly regulated, high-stakes environment will trust enough to act on?</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section sec" id="approach">
+        <div class="sec-head"><span class="cs-label eyebrow">Approach</span></div>
+        <div class="cs-body">
+          <h2 class="sans" style="margin: 0; font-size: 32px; line-height: 1.18; font-weight: 500;">Designing the products with the people who would use them</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; text-wrap: pretty; color: #11110f;">As lead product designer, I guided the team and the design decisions across both products. Instead of starting from requirements, I built each one with its future users through structured ideation sessions, then turned what came out of the room into wireframes and prototypes, taking a test-and-learn approach.</p>
+          <div class="ds-phases">
+            <div class="ds-card">
+              <h4 class="sans">Ideation — co-designing the journey</h4>
+              <p>Small groups of planners, modellers and control-room specialists worked through a future-state journey step by step. At every step they captured user needs and pain points, “how might we” challenges, feature ideas and the data each idea would depend on.</p>
+              <dl class="ds-figs">
+                <div><dt class="serif">2</dt><dd>Personas for energy planning: a local authority officer and a regional whole-system planner</dd></div>
+                <div><dt class="serif">6</dt><dd>Journey steps per planning persona, from setting goals to a finished, explainable plan</dd></div>
+                <div><dt class="serif">11</dt><dd>Steps in the control-room journey, shaped over four earlier sessions with operations teams</dd></div>
+              </dl>
+            </div>
+            <div class="ds-card">
+              <h4 class="sans">Wireframes and prototypes — test and learn</h4>
+              <p>I synthesised each session into low-fidelity wireframes that the same groups reviewed and extended in the next session, before I took them to high-fidelity prototypes. Feedback rounds then refined the prototypes so they could inform technology and data requirements and the people and process changes that would follow.</p>
+            </div>
+          </div>
+          <figure class="ds-fig">
+            <div class="neso-frame"><img src="assets/b16ccea3f724e193f54ecc25fa6fb2ec.webp" alt="Workshop board with one column per journey step, each filled with sticky notes for needs, challenges, ideas, features and data"></div>
+            <figcaption class="ds-cap">The regional planning journey on the workshop board: one column per step, filled in by the group.</figcaption>
+          </figure>
+          <h3 class="sans" style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 500;">What both groups asked for</h3>
+          <div class="ds-cards">
+            <div class="ds-card"><h4 class="sans">Show your working</h4><p>Planners wanted a “golden thread” from every input assumption to the final plan, so a result could be audited and explained to regulators.</p></div>
+            <div class="ds-card"><h4 class="sans">Say how sure you are</h4><p>Operators asked for confidence levels and to see where a model's edges are, rather than a single answer to accept or reject.</p></div>
+            <div class="ds-card"><h4 class="sans">Flag what won't work</h4><p>Both groups wanted proactive warnings, such as a site the grid can't support or a forecast drifting out of range, before they committed to anything.</p></div>
+            <div class="ds-card"><h4 class="sans">Keep a record</h4><p>Every decision needed an evidence trail: who changed what, when, and why.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section sec" id="planning">
+        <div class="sec-head"><span class="cs-label eyebrow">Energy planning</span></div>
+        <div class="cs-body">
+          <h2 class="sans" style="margin: 0; font-size: 32px; line-height: 1.18; font-weight: 500;">An AI advisor for local and regional energy plans</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; text-wrap: pretty; color: #11110f;">Local authorities are writing energy plans for their areas, often with little in-house expertise and patchy data. Regional planners then have to bring dozens of those plans together into one credible pathway. The workshops showed the same gap from both sides: people needed help understanding what was realistic for their area before committing to it.</p>
+          <div class="ds-cards">
+            <div class="ds-card"><h4 class="sans">Local authority officer</h4><p>Recently promoted, with no previous plan to build on and outdated data. She needs to know what is feasible locally, not just what is popular.</p></div>
+            <div class="ds-card"><h4 class="sans">Regional whole-system planner</h4><p>Responsible for a regional pathway across ten or more local plans. He needs assumptions standardised, gaps flagged and policy impacts tested.</p></div>
+          </div>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; text-wrap: pretty; color: #11110f;">I designed the experience as a conversational advisor. An officer uploads her existing plan and the advisor summarises it, then guides her through the questions the workshops kept returning to: what are the benefits, who is left out, and can the network take it. Each answer comes back as a structured card she can act on, not a block of text.</p>
+          <div class="neso-shots">
+            <figure><div class="neso-frame"><img src="assets/9a8c477dbab2673d732382306f67ee31.webp" alt="Advisor summary of an uploaded EV charging plan: existing ports, proposed additions, wait time, hotspots, projected uptake and economic impact"></div><figcaption class="ds-cap">The uploaded plan, read back as a summary of the current network and the proposed rollout.</figcaption></figure>
+            <figure><div class="neso-frame"><img src="assets/1426a1123026ec56d23c0deb5c53c3ef.webp" alt="Opportunity scorecard showing projected economic uplift, reduced petrol use, air quality improvement and local spending"></div><figcaption class="ds-cap">Benefits as a scorecard, so the case for investment is clear to non-specialists.</figcaption></figure>
+            <figure><div class="neso-frame"><img src="assets/c1d6b68aa47adff93cd9f7d12fc45444.webp" alt="Equity check map of Westminster showing charging port distribution against income levels"></div><figcaption class="ds-cap">An equity check: where provision falls below the area average, shown on the map.</figcaption></figure>
+            <figure><div class="neso-frame"><img src="assets/8cfa0f7ae042749998f5370141a780c5.webp" alt="Feasibility summary with ports ready for installation, minor delays and congested areas, plus an alert for a site flagged for installation risk"></div><figcaption class="ds-cap">Network feasibility, with a proactive alert where a site would need costly reinforcement.</figcaption></figure>
+            <figure><div class="neso-frame"><img src="assets/bd98895f0427c9519c068221d787075b.webp" alt="Table comparing two depot locations by current load, traffic impact, feasible ports, budget and start date, with one marked as recommended"></div><figcaption class="ds-cap">Comparing locations side by side, then updating the plan in one step.</figcaption></figure>
+          </div>
+          <p class="ds-cap" style="margin: 0;">Figures in the prototype screens are illustrative.</p>
+        </div>
+      </section>
+
+      <section class="cs-section sec" id="control-room">
+        <div class="sec-head"><span class="cs-label eyebrow">Control room</span></div>
+        <div class="cs-body">
+          <h2 class="sans" style="margin: 0; font-size: 32px; line-height: 1.18; font-weight: 500;">Decision support for real-time dispatch</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; text-wrap: pretty; color: #11110f;">The second product was the front end of an optimisation engine: a toolkit that lets operators choose and execute forward-looking dispatch scenarios generated by adaptive machine-learning models. It would sit at the core of control-room operations, so the question was less about features than about confidence.</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; text-wrap: pretty; color: #11110f;">In the warm-up exercise, the operations teams ranked what the prototype had to show: fewer manual actions, real-time decision support, proactive warnings, a clear view of where the edges are, and a record of every decision as evidence. I designed three flows around those priorities.</p>
+          <div class="ds-cards three">
+            <div class="ds-card"><h4 class="sans">Strategy team</h4><p>See which models feed each look-ahead window and generate scenarios from the current operating plan.</p></div>
+            <div class="ds-card"><h4 class="sans">Real-time operator</h4><p>Monitor live risk, compare traditional and adaptive forecasts, and push a scenario to the optimiser.</p></div>
+            <div class="ds-card"><h4 class="sans">Operational reports</h4><p>Track model performance and balancing costs, and export transparency reports.</p></div>
+          </div>
+          <div class="neso-shots">
+            <figure><div class="neso-frame"><img src="assets/32631b92455d15e7a53238ea32ea9948.webp" alt="Diagram-style screen showing six adaptive models feeding look-ahead dispatch windows from 120 to 15 minutes, the current operating plan and real-time dispatch"></div><figcaption class="ds-cap">The models behind each look-ahead window, with their status visible before anyone runs a scenario.</figcaption></figure>
+            <figure><div class="neso-frame"><img src="assets/41684645ed5ce903d7c0e3f19b99eccc.webp" alt="Operator dashboard with energy outlook chart, dispatch summary figures, live risk monitoring table and scenario status sparklines"></div><figcaption class="ds-cap">The operator's live view: outlook, dispatch summary, risk monitoring and scenario status in one place.</figcaption></figure>
+            <figure><div class="neso-frame"><img src="assets/e68e6bee0a457e72dcd5b71d7bc5adef.webp" alt="Operator decision log listing starting position, change, impact, date, time and operator for each decision"></div><figcaption class="ds-cap">Every decision logged with its starting position, change and impact, ready as evidence.</figcaption></figure>
+            <figure><div class="neso-frame"><img src="assets/b7c04e36a3995e70914958f859a84f87.webp" alt="Performance analysis screen with model precision and accuracy cards, balancing cost and skip rate charts, and downloadable transparency reports"></div><figcaption class="ds-cap">Performance monitoring, comparing forecast against actual, with internal and external transparency reports.</figcaption></figure>
+          </div>
+          <h3 class="sans" style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 500;">One assistant across both products</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; text-wrap: pretty; color: #11110f;">Both products share an AI advisor panel and the same visual language, so moving from planning to operations feels like one NESO toolset rather than two separate tools. People can ask the advisor about what they are looking at without leaving the screen.</p>
+        </div>
+      </section>
+
+      <section class="cs-section sec" id="outcomes">
+        <div class="sec-head"><span class="cs-label eyebrow">Outcomes</span></div>
+        <div class="cs-body">
+          <h2 class="sans" style="margin: 0; font-size: 32px; line-height: 1.18; font-weight: 500;">Key outcomes</h2>
+          <div class="ds-results">
+            <div class="ds-result"><span class="ds-result-num serif">2</span><h3 class="sans">AI products taken from ideation to high-fidelity prototype</h3></div>
+            <div class="ds-result"><span class="ds-result-num serif">3</span><h3 class="sans">Months from the first workshop to the final prototypes</h3></div>
+            <div class="ds-result"><span class="ds-result-num serif">3</span><h3 class="sans">Control-room flows: strategy, real-time operation and reporting</h3></div>
+            <div class="ds-result"><span class="ds-result-num serif">1</span><h3 class="sans">Proof of concept for adoption</h3></div>
+          </div>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; text-wrap: pretty; color: #11110f;">The prototypes became NESO's proof of concept for adopting both tools. Because they were built with the people who would use them, they gave the organisation a shared, tested picture of the future product to define technology and data requirements and plan the next phase, instead of a long list of requirements.</p>
+        </div>
+      </section>
+
+
+      <section class="cs-section sec cs-next" aria-labelledby="cs-next-label">
+        <div class="sec-head"><span class="cs-label eyebrow" id="cs-next-label">More case studies</span><a class="eyebrow" href="index.html#work">All work</a></div>
+        <nav aria-label="More case studies"><ul class="cs-next-list">
+          <li><a class="cs-next-item" href="film-tv.html"><span class="cs-next-title serif">Democratising the Film &amp; TV Industry</span><span class="cs-next-meta"><span class="eyebrow">Film &amp; TV</span><span class="cs-next-arrow" aria-hidden="true">↗</span></span></a></li>
+          <li><a class="cs-next-item" href="digital-banking.html"><span class="cs-next-title serif">Digital banking strategy</span><span class="cs-next-meta"><span class="eyebrow">Retail &amp; Business Banking</span><span class="cs-next-arrow" aria-hidden="true">↗</span></span></a></li>
+          <li><a class="cs-next-item" href="data-capture.html"><span class="cs-next-title serif">Transforming data capture across the business</span><span class="cs-next-meta"><span class="eyebrow">Energy</span><span class="cs-next-arrow" aria-hidden="true">↗</span></span></a></li>
+          <li><a class="cs-next-item" href="ohai.html"><span class="cs-next-title serif">Ohai.ai · AI family assistant</span><span class="cs-next-meta"><span class="eyebrow">AI &amp; Enterprise Software</span><span class="cs-next-arrow" aria-hidden="true">↗</span></span></a></li>
+          <li><a class="cs-next-item" href="dsit.html"><span class="cs-next-title serif">Digital Verification Services Register · GOV.UK</span><span class="cs-next-meta"><span class="eyebrow">Public Sector</span><span class="cs-next-arrow" aria-hidden="true">↗</span></span></a></li>
+          <li><a class="cs-next-item" href="cord.html"><span class="cs-next-title serif">Connected Open Road Data · National Highways</span><span class="cs-next-meta"><span class="eyebrow">Transport &amp; Infrastructure</span><span class="cs-next-arrow" aria-hidden="true">↗</span></span></a></li>
+          <li><a class="cs-next-item" href="utopia.html"><span class="cs-next-title serif">Utopia Adventures · Brand &amp; Booking</span><span class="cs-next-meta"><span class="eyebrow">Hospitality &amp; Travel</span><span class="cs-next-arrow" aria-hidden="true">↗</span></span></a></li>
+        </ul></nav>
+      </section>
+
+    </main>
+
+    <aside class="side sans" aria-label="Site navigation">
+      <a class="side-logo serif" href="index.html" aria-label="Ana García, home">AG</a>
+      <nav class="side-nav" aria-label="Case study sections">
+        <a href="#context">Context</a>
+        <a href="#approach">Approach</a>
+        <a href="#planning">Energy planning</a>
+        <a href="#control-room">Control room</a>
+        <a href="#outcomes">Outcomes</a>
+      </nav>
+      <div class="side-social"><a href="https://www.linkedin.com/in/ana-garcia-villanueva/">LinkedIn <span aria-hidden="true">↗</span></a>
+        <button type="button" class="side-email" data-copy-email="Anagvpersonal@gmail.com" aria-describedby="side-email-hint">Email me</button>
+        <span class="side-email-sr" id="side-email-hint">Copies my email address to your clipboard</span>
+        <span class="side-email-sr" role="status" aria-live="polite" data-copy-email-status=""></span>
+        <p class="side-email-fallback" hidden="" data-copy-email-fallback="">Couldn’t copy automatically. Select and copy:<span class="side-email-address">Anagvpersonal@gmail.com</span></p>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":8800}}'>
+class Component extends DCLogic {
+  // Sidebar section links: underline the section currently in view as the visitor scrolls.
+  setupSectionNav() {
+    if (window.__agSectionNav) return;
+    window.__agSectionNav = true;
+    let raf = 0, lock = false, lockTimer = 0;
+    const update = () => {
+      raf = 0;
+      if (lock) return;
+      const links = Array.from(document.querySelectorAll('.side-nav a[href^="#"]'));
+      const items = links.map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))) })).filter((x) => x.el);
+      if (!items.length) return;
+      const line = window.innerHeight * 0.35;
+      let cur = null;
+      items.forEach((it) => { if (it.el.getBoundingClientRect().top <= line) cur = it; });
+      const doc = document.documentElement;
+      if (cur && window.innerHeight + window.scrollY >= doc.scrollHeight - 2) cur = items[items.length - 1];
+      items.forEach((it) => {
+        const on = it === cur;
+        it.a.classList.toggle('is-active', on);
+        if (on) it.a.setAttribute('aria-current', 'location'); else it.a.removeAttribute('aria-current');
+      });
+    };
+    const request = () => { if (!raf) raf = requestAnimationFrame(update); };
+    // A clicked section link is underlined straight away and held while the page glides there, so the underline doesn't flicker through the sections in between.
+    const release = () => { clearTimeout(lockTimer); if (!lock) return; lock = false; request(); };
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('.side-nav a[href^="#"]') : null;
+      if (!a) return;
+      document.querySelectorAll('.side-nav a[href^="#"]').forEach((x) => {
+        const on = x === a;
+        x.classList.toggle('is-active', on);
+        if (on) x.setAttribute('aria-current', 'location'); else x.removeAttribute('aria-current');
+      });
+      lock = true;
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(release, 1200);
+      // Glide to the section without adding a history entry, so the browser's Back button returns to the previous page (same as the homepage links).
+      const id = decodeURIComponent(a.getAttribute('href').slice(1));
+      const el = id && document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+      try { history.replaceState(null, '', '#' + id); } catch (err) {}
+    });
+    window.addEventListener('scrollend', release);
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    update();
+  }
+  // Email me: copies the address to the clipboard, confirms for 2s, and falls back to a selectable address if copying is blocked.
+  setupEmailCopy() {
+    if (window.__agEmailCopy) return;
+    window.__agEmailCopy = true;
+    const timers = new WeakMap();
+    const setLabel = (btn, text) => { const n = btn.firstChild; if (n && n.nodeType === 3) n.nodeValue = text; else btn.textContent = text; };
+    const announce = (btn, msg) => {
+      const s = btn.parentNode.querySelector('[data-copy-email-status]');
+      if (!s) return;
+      s.textContent = '';
+      setTimeout(() => { s.textContent = msg; }, 60);
+    };
+    const legacyCopy = (text) => {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    };
+    const copy = (text) => {
+      const modern = navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text) : Promise.reject(new Error('no clipboard'));
+      return modern.catch(() => { if (!legacyCopy(text)) throw new Error('copy failed'); });
+    };
+    document.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-copy-email]') : null;
+      if (!btn) return;
+      e.preventDefault();
+      const email = btn.getAttribute('data-copy-email');
+      const label = btn.getAttribute('data-label') || btn.textContent.trim();
+      btn.setAttribute('data-label', label);
+      const fallback = btn.parentNode.querySelector('[data-copy-email-fallback]');
+      clearTimeout(timers.get(btn));
+      copy(email).then(() => {
+        if (fallback) fallback.hidden = true;
+        setLabel(btn, 'Email copied!');
+        announce(btn, 'Email address copied to clipboard');
+        timers.set(btn, setTimeout(() => setLabel(btn, label), 2000));
+      }, () => {
+        setLabel(btn, label);
+        if (fallback) {
+          fallback.hidden = false;
+          const addr = fallback.querySelector('.side-email-address');
+          if (addr) { const r = document.createRange(); r.selectNodeContents(addr); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+        }
+        announce(btn, 'Couldn’t copy automatically. The email address, ' + email + ', is shown below the button and selected, ready to copy.');
+      });
+    });
+  }
+  // Motion: fade between pages, keep the homepage position when coming back from a case study, and pause card videos while they are off screen.
+  setupMotion() {
+    const isHome = !!document.querySelector('.cards .card');
+    const flag = isHome ? '__agMotionHome' : '__agMotionCase';
+    if (window[flag]) return;
+    window[flag] = true;
+    const KEY = 'ag-home-scroll', RET = 'ag-home-return';
+    const get = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+    const set = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
+    const del = (k) => { try { sessionStorage.removeItem(k); } catch (e) {} };
+    // Leaving for another page: fade the content out while the next page loads (navigation is not delayed).
+    const root = document.documentElement;
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      const href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#') return;
+      let url;
+      try { url = new URL(a.href, location.href); } catch (err) { return; }
+      if (url.origin !== location.origin || !/(\.html|\/)$/.test(url.pathname) || url.pathname === location.pathname) return;
+      root.classList.add('ag-leaving');
+      setTimeout(() => { if (e.defaultPrevented) root.classList.remove('ag-leaving'); }, 0);
+      clearTimeout(window.__agLeaveTimer);
+      window.__agLeaveTimer = setTimeout(() => root.classList.remove('ag-leaving'), 1500);
+    });
+    window.addEventListener('pageshow', () => root.classList.remove('ag-leaving'));
+    if (!isHome) {
+      document.addEventListener('click', (e) => { if (e.target && e.target.closest && e.target.closest('a.back-pill')) set(RET, '1'); }, true);
+      return;
+    }
+    const save = () => set(KEY, String(Math.round(window.scrollY)));
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a && (a.getAttribute('href') || '').charAt(0) !== '#') save();
+    }, true);
+    window.addEventListener('pagehide', save);
+    let type = 'navigate';
+    try { type = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
+    const y = parseInt(get(KEY), 10);
+    const back = get(RET) === '1' || type === 'back_forward';
+    del(RET);
+    if (back && y > 0) {
+      try { history.scrollRestoration = 'manual'; } catch (e) {}
+      let moved = false;
+      const go = () => { if (!moved) window.scrollTo({ top: y, left: 0, behavior: 'instant' }); };
+      go();
+      requestAnimationFrame(go);
+      const stop = () => { moved = true; };
+      window.addEventListener('wheel', stop, { once: true, passive: true });
+      window.addEventListener('touchstart', stop, { once: true, passive: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        const v = en.target;
+        if (en.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+      }), { rootMargin: '200px 0px' });
+      document.querySelectorAll('.cards video').forEach((v) => io.observe(v));
+    }
+  }
+  componentDidMount() {
+    this.setupMotion();
+    this.setupEmailCopy();
+    this.setupSectionNav();
+  }
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
